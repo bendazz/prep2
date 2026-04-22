@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vector DB Explorer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Vector DB Explorer</h1>
+      <p class="subtitle">Documents stored in the ChromaDB collection</p>
+
+      <div class="controls">
+        <button id="load-btn">Load documents</button>
+        <span id="status"></span>
+      </div>
+
+      <ul id="documents" class="documents"></ul>
+
+      <h2>Search</h2>
+      <form id="search-form" class="controls">
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Enter a query..."
+          autocomplete="off"
+        />
+        <button type="submit">Search</button>
+        <span id="search-status"></span>
+      </form>
+
+      <ul id="results" class="documents"></ul>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

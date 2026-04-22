@@ -63,6 +63,22 @@ def get_documents():
         documents.append(dictionary)
     return documents
 
+@app.get('/search')
+def get_search(query: str, n:int = 5):
+    results = collection.query(query_texts = [query],n_results=n)
+    matches = []
+    for i,id in enumerate(results["ids"][0]):
+        dictionary = {
+            "id": id,
+            "document": results["documents"][0][i],
+            "distance": results["distances"][0][i]
+        }
+        matches.append(dictionary)
+    return matches
+
+
+
+
 
 
 app.mount("/", StaticFiles(directory="static", html=True), name="static")
